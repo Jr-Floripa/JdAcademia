@@ -31,9 +31,10 @@ O objetivo é demonstrar domínio em backend Java, modelagem de dados, boas prá
 ![Railway](https://img.shields.io/badge/Railway-Deploy-9400d3?style=plastic&logo=railway)
 
 
-#classDiagram
+
 
 ```mermaid
+Class Diagram
 class Pessoa {
     <<Abstract>>
     - String cpf
