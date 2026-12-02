@@ -33,5 +33,5 @@ O objetivo é demonstrar domínio em backend Java, modelagem de dados, boas prá
 <h2>Modelo de Dados</h2>
 
 <p align="center">
-  <img src="images/academia-modelo-de-dados.svg" alt="Modelo de Dados" width="1200">
+  <img src="images/academia-modelo-de-dados.svg.svg" alt="Modelo de Dados" width="1200">
 </p>
