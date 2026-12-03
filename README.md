@@ -30,3 +30,11 @@ O objetivo é demonstrar domínio em backend Java, modelagem de dados, boas prá
 ![MySQL](https://img.shields.io/badge/Postgres-9.0-1e90ff?style=plastic&logo=mysql)
 ![Railway](https://img.shields.io/badge/Railway-Deploy-9400d3?style=plastic&logo=railway)
 
+<<<<<<< HEAD
+=======
+<h2>Modelo de Dados</h2>
+
+<p align="center">
+  <img src="images/academia-modelo-de-dados.svg" alt="Modelo de Dados" width="1200">
+</p>
+>>>>>>> 9c65eb4c9285d3d49ace50d14665a3f429680450
