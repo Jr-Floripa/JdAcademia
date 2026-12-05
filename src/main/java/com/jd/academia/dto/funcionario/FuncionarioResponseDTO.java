@@ -1,15 +1,17 @@
-package com.jd.academia.dto;
+package com.jd.academia.dto.funcionario;
 
-public record FuncionarioCreateDTO(
+import com.jd.academia.enums.Perfil;
 
+public record FuncionarioResponseDTO(
+
+        Integer id,
         String cpf,
         String nome,
         String email,
         String endereco,
         String telefone,
-        String password,
+        Perfil perfil,
         String profissao,
         String categoria
 
-) {
-}
+) {}

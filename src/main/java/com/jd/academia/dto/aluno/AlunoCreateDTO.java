@@ -1,4 +1,4 @@
-package com.jd.academia.dto;
+package com.jd.academia.dto.aluno;
 
 
 public record AlunoCreateDTO(
@@ -8,6 +8,4 @@ public record AlunoCreateDTO(
         String endereco,
         String telefone,
         String password
-) {
-        
-}
+) {}

@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.jd.academia.dto.AlunoCreateDTO;
-import com.jd.academia.dto.AlunoResponseDTO;
-import com.jd.academia.dto.AlunoUpdateDTO;
+import com.jd.academia.dto.aluno.AlunoCreateDTO;
+import com.jd.academia.dto.aluno.AlunoResponseDTO;
+import com.jd.academia.dto.aluno.AlunoUpdateDTO;
 import com.jd.academia.service.AlunoService;
 
 import lombok.RequiredArgsConstructor;
@@ -29,8 +29,7 @@ public class AlunoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AlunoResponseDTO cadastrar(
-            @RequestBody AlunoCreateDTO dto) {
+    public AlunoResponseDTO cadastrar(@RequestBody AlunoCreateDTO dto) {
 
         return alunoService.cadastrar(dto);
     }
@@ -42,24 +41,20 @@ public class AlunoController {
     }
 
     @GetMapping("/{id}")
-    public AlunoResponseDTO buscarPorId(
-            @PathVariable Integer id) {
+    public AlunoResponseDTO buscarPorId(@PathVariable Integer id) {
 
         return alunoService.buscarPorId(id);
     }
 
     @PutMapping("/{id}")
-    public AlunoResponseDTO atualizar(
-            @PathVariable Integer id,
-            @RequestBody AlunoUpdateDTO dto) {
+    public AlunoResponseDTO atualizar(@PathVariable Integer id, @RequestBody AlunoUpdateDTO dto) {
 
         return alunoService.atualizar(id, dto);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void remover(
-            @PathVariable Integer id) {
+    public void remover(@PathVariable Integer id) {
 
         alunoService.remover(id);
     }

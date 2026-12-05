@@ -1,4 +1,4 @@
-package com.jd.academia.dto;
+package com.jd.academia.dto.aluno;
 
 public record AlunoUpdateDTO(
 

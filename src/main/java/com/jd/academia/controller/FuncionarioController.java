@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.jd.academia.dto.FuncionarioCreateDTO;
-import com.jd.academia.dto.FuncionarioResponseDTO;
-import com.jd.academia.dto.FuncionarioUpdateDTO;
+import com.jd.academia.dto.funcionario.FuncionarioCreateDTO;
+import com.jd.academia.dto.funcionario.FuncionarioResponseDTO;
+import com.jd.academia.dto.funcionario.FuncionarioUpdateDTO;
 import com.jd.academia.service.FuncionarioService;
 
 import lombok.RequiredArgsConstructor;
@@ -29,8 +29,7 @@ public class FuncionarioController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public FuncionarioResponseDTO cadastrar(
-            @RequestBody FuncionarioCreateDTO dto) {
+    public FuncionarioResponseDTO cadastrar(@RequestBody FuncionarioCreateDTO dto) {
 
         return funcionarioService.cadastrar(dto);
     }
@@ -42,24 +41,20 @@ public class FuncionarioController {
     }
 
     @GetMapping("/{id}")
-    public FuncionarioResponseDTO buscarPorId(
-            @PathVariable Integer id) {
+    public FuncionarioResponseDTO buscarPorId(@PathVariable Integer id) {
 
         return funcionarioService.buscarPorId(id);
     }
 
     @PutMapping("/{id}")
-    public FuncionarioResponseDTO atualizar(
-            @PathVariable Integer id,
-            @RequestBody FuncionarioUpdateDTO dto) {
+    public FuncionarioResponseDTO atualizar(@PathVariable Integer id, @RequestBody FuncionarioUpdateDTO dto) {
 
         return funcionarioService.atualizar(id, dto);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void remover(
-            @PathVariable Integer id) {
+    public void remover(@PathVariable Integer id) {
 
         funcionarioService.remover(id);
     }

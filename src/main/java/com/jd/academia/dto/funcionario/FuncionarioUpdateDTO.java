@@ -1,4 +1,4 @@
-package com.jd.academia.dto;
+package com.jd.academia.dto.funcionario;
 
 public record FuncionarioUpdateDTO(
 
@@ -9,5 +9,4 @@ public record FuncionarioUpdateDTO(
         String profissao,
         String categoria
 
-) {
-}
+) {}

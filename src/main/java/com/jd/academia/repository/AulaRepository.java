@@ -10,8 +10,7 @@ import com.jd.academia.enums.Turno;
 import com.jd.academia.model.Aula;
 
 @Repository
-public interface AulaRepository
-        extends JpaRepository<Aula, Integer> {
+public interface AulaRepository extends JpaRepository<Aula, Integer> {
 
     List<Aula> findByTurno(Turno turno);
 

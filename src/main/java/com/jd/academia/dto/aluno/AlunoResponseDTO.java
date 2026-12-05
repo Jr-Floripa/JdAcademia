@@ -1,8 +1,8 @@
-package com.jd.academia.dto;
+package com.jd.academia.dto.aluno;
 
 import com.jd.academia.enums.Perfil;
 
-public record FuncionarioResponseDTO(
+public record AlunoResponseDTO(
 
         Integer id,
         String cpf,
@@ -10,9 +10,6 @@ public record FuncionarioResponseDTO(
         String email,
         String endereco,
         String telefone,
-        Perfil perfil,
-        String profissao,
-        String categoria
+        Perfil perfil
 
-) {
-}
+) {}
