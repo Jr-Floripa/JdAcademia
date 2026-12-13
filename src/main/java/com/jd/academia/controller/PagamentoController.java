@@ -19,41 +19,54 @@ import com.jd.academia.dto.pagamento.PagamentoResponseDTO;
 import com.jd.academia.dto.pagamento.PagamentoUpdateDTO;
 import com.jd.academia.service.PagamentoService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/pagamentos")
 @RequiredArgsConstructor
+@Tag(name = "Pagamentos", description = "Gerenciamento de pagamentos.")
 public class PagamentoController {
 
     private final PagamentoService pagamentoService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Cadastrar pagamentos",
+    description = "cadastra um plano de pagamento no sistema.")
     public PagamentoResponseDTO cadastrar(@RequestBody PagamentoCreateDTO dto) {
 
         return pagamentoService.cadastrar(dto);
     }
 
     @GetMapping
+    @Operation(summary = "Listar todos os pagamentos",
+    description = "Lista todos os pagamentos e seus status no sistema.")
     public List<PagamentoResponseDTO> listarTodos() {
 
         return pagamentoService.listarTodos();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Buscar pagamento pelo id",
+    description = "Busca um pagamento exclusivo no sistema pelo seu id.")
     public PagamentoResponseDTO buscarPorId(@PathVariable UUID id) {
 
         return pagamentoService.buscarPorId(id);
     }
 
     @PutMapping("/{id}")
+    @Operation(summary = "Atualizar um pagamento",
+    description = "Atualiza um pagamento exclusivo no sistema.")
     public PagamentoResponseDTO atualizar(@PathVariable UUID id, @RequestBody PagamentoUpdateDTO dto) {
 
         return pagamentoService.atualizar(id, dto);
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Excluir um pagamento pelo id",
+    description = "Apaga um pagamento excusivo e especifico pelo nº identificador.")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void remover(@PathVariable UUID id) {
 

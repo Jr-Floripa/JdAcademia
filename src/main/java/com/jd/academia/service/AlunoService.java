@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.jd.academia.dto.aluno.AlunoCreateDTO;
 import com.jd.academia.dto.aluno.AlunoResponseDTO;
@@ -14,7 +15,7 @@ import com.jd.academia.exeption.ResourceNotFoundException;
 import com.jd.academia.model.Aluno;
 import com.jd.academia.repository.AlunoRepository;
 
-import jakarta.transaction.Transactional;
+
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -48,7 +49,7 @@ public class AlunoService {
         return toResponseDTO(salvo);
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public List<AlunoResponseDTO> listarTodos() {
 
         return alunoRepository.findAll()
@@ -57,7 +58,7 @@ public class AlunoService {
         .toList();
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public AlunoResponseDTO buscarPorId(Integer id) {
 
         Aluno aluno = alunoRepository.findById(id)

@@ -18,53 +18,70 @@ import com.jd.academia.dto.turma.TurmaResponseDTO;
 import com.jd.academia.dto.turma.TurmaUpdateDTO;
 import com.jd.academia.service.TurmaService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/turmas")
 @RequiredArgsConstructor
+@Tag(name = "Turmas", description = "Gerenciamento de Turmas.")
 public class TurmaController {
 
     private final TurmaService turmaService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Cadastrar turma",
+    description = "Cria uma nova turma no sistema.")
     public TurmaResponseDTO cadastrar(@RequestBody TurmaCreateDTO dto) {
 
         return turmaService.cadastrar(dto);
     }
 
     @GetMapping
+    @Operation(summary = "Listar turmas",
+    description = "Lista todas as turmas existentes no sistema.")
     public List<TurmaResponseDTO> listarTodas() {
 
         return turmaService.listarTodas();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Buscar turma por id",
+    description = "Busca uma turma especifica no sistema pelo nº identificador.")
     public TurmaResponseDTO buscarPorId(@PathVariable Integer id) {
 
         return turmaService.buscarPorId(id);
     }
 
     @GetMapping("/aula/{aulaId}")
+    @Operation(summary = "Buscar turma por aula",
+    description = "Busca turmas por uma aula especifica.")
     public List<TurmaResponseDTO> buscarPorAula(@PathVariable Integer aulaId) {
 
         return turmaService.buscarPorAula(aulaId);
     }
 
     @GetMapping("/disponiveis")
+    @Operation(summary = "Buscar turmas por disponibilidade",
+    description = "Busca todas as turmas por vagas disponiveis no sistema.")
     public List<TurmaResponseDTO> listarComVagas() {
 
         return turmaService.listarComVagas();
     }
 
     @PutMapping("/{id}")
+    @Operation(summary = "Atualizar turma",
+    description = "Atualiza uma turma especifica no sistema.")
     public TurmaResponseDTO atualizar(@PathVariable Integer id, @RequestBody TurmaUpdateDTO dto) {
 
         return turmaService.atualizar(id, dto);
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Excluir turma",
+    description = "Apaga uma turma existente no sistema.")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void remover(@PathVariable Integer id) {
 

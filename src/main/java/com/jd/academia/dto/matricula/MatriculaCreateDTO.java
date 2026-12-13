@@ -5,6 +5,7 @@ import com.jd.academia.enums.Plano;
 public record MatriculaCreateDTO(
 
         Integer alunoId,
+
         Plano plano
 
 ) {}

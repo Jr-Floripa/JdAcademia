@@ -9,9 +9,9 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "alunos")
 @Getter
 @Setter
+@Table(name = "alunos")
 public class Aluno extends Pessoa {
 
     private String passwordHash;

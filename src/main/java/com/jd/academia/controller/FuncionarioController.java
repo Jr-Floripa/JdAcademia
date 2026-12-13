@@ -18,42 +18,57 @@ import com.jd.academia.dto.funcionario.FuncionarioResponseDTO;
 import com.jd.academia.dto.funcionario.FuncionarioUpdateDTO;
 import com.jd.academia.service.FuncionarioService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/funcionarios")
 @RequiredArgsConstructor
+@Tag(name = "Funcionários", description = "Gerenciamento de Colaboradores.")
 public class FuncionarioController {
 
     private final FuncionarioService funcionarioService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public FuncionarioResponseDTO cadastrar(@RequestBody FuncionarioCreateDTO dto) {
+    @Operation(summary = "Cadastrar funcionário",
+    description = "Cria um novo funcionário no sistema.")
+    public FuncionarioResponseDTO cadastrar(@Valid @RequestBody FuncionarioCreateDTO dto) {
 
         return funcionarioService.cadastrar(dto);
     }
 
     @GetMapping
+    @Operation(summary = "Listar todos colaboradores",
+    description = "Lista todos os colaboradores cadastrados no sistema.")
     public List<FuncionarioResponseDTO> listarTodos() {
 
         return funcionarioService.listarTodos();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Busca um funcionário por id",
+    description = "Busca um funcionário especifico no sistema por seu nº identificador.")
     public FuncionarioResponseDTO buscarPorId(@PathVariable Integer id) {
 
         return funcionarioService.buscarPorId(id);
     }
 
     @PutMapping("/{id}")
-    public FuncionarioResponseDTO atualizar(@PathVariable Integer id, @RequestBody FuncionarioUpdateDTO dto) {
+    @Operation(summary = "Atualizar funcionário por id ",
+    description = "Atualiza dados cadastrais de um funcionário no sistema.")
+    public FuncionarioResponseDTO atualizar(@PathVariable Integer id,
+        @Valid  @RequestBody FuncionarioUpdateDTO dto) {
 
         return funcionarioService.atualizar(id, dto);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Apagar um funcionário por id",
+    description = "Apaga um funcionário existente no sistema por seu nº identificador.")
     public void remover(@PathVariable Integer id) {
 
         funcionarioService.remover(id);

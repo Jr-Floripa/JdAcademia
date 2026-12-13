@@ -3,6 +3,7 @@ package com.jd.academia.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.jd.academia.dto.aula.AulaCreateDTO;
 import com.jd.academia.dto.aula.AulaResponseDTO;
@@ -13,7 +14,6 @@ import com.jd.academia.exeption.ResourceNotFoundException;
 import com.jd.academia.model.Aula;
 import com.jd.academia.repository.AulaRepository;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -38,7 +38,7 @@ public class AulaService {
         return toResponseDTO(salva);
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public List<AulaResponseDTO> listarTodas() {
 
         return aulaRepository.findAll()
@@ -47,7 +47,7 @@ public class AulaService {
         .toList();
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public AulaResponseDTO buscarPorId(Integer id) {
 
         Aula aula = aulaRepository.findById(id)
@@ -56,7 +56,7 @@ public class AulaService {
         return toResponseDTO(aula);
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public List<AulaResponseDTO> buscarPorTurno(Turno turno) {
 
         return aulaRepository.findByTurno(turno)

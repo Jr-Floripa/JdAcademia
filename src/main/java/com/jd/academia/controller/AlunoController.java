@@ -18,42 +18,57 @@ import com.jd.academia.dto.aluno.AlunoResponseDTO;
 import com.jd.academia.dto.aluno.AlunoUpdateDTO;
 import com.jd.academia.service.AlunoService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/alunos")
 @RequiredArgsConstructor
+@Tag(name = "Alunos", description = "Gerenciamento de alunos.")
 public class AlunoController {
 
     private final AlunoService alunoService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public AlunoResponseDTO cadastrar(@RequestBody AlunoCreateDTO dto) {
+    @Operation(summary = "Cadastrar aluno",
+    description = "Cria um novo aluno no sistema.")
+    public AlunoResponseDTO cadastrar(@Valid @RequestBody AlunoCreateDTO dto) {
 
         return alunoService.cadastrar(dto);
     }
 
     @GetMapping
+    @Operation(summary = "Listar alunos.",
+    description = "Operação para listar todos os alunos.")
     public List<AlunoResponseDTO> listarTodos() {
 
         return alunoService.listarTodos();
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Buscar aluno pelo id.",
+    description = "Operação para buscar um aluno por seu nº identificador.")
     public AlunoResponseDTO buscarPorId(@PathVariable Integer id) {
 
         return alunoService.buscarPorId(id);
     }
 
     @PutMapping("/{id}")
-    public AlunoResponseDTO atualizar(@PathVariable Integer id, @RequestBody AlunoUpdateDTO dto) {
+    @Operation(summary = "Atualizar aluno.",
+    description = "Operação para atualizar um aluno por seu nº identificador.")
+    public AlunoResponseDTO atualizar(@PathVariable Integer id, 
+        @Valid  @RequestBody AlunoUpdateDTO dto) {
 
         return alunoService.atualizar(id, dto);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Excluir aluno.",
+    description = "Operação para excluir um aluno por seu nº identificador.")
     public void remover(@PathVariable Integer id) {
 
         alunoService.remover(id);

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.jd.academia.dto.matricula.MatriculaCreateDTO;
 import com.jd.academia.dto.matricula.MatriculaResponseDTO;
@@ -16,10 +17,7 @@ import com.jd.academia.model.Matricula;
 import com.jd.academia.repository.AlunoRepository;
 import com.jd.academia.repository.MatriculaRepository;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-
-
 
 @Service
 @RequiredArgsConstructor
@@ -41,7 +39,7 @@ public class MatriculaService {
         matricula.setPlano(dto.plano());
         LocalDate hoje = LocalDate.now();
         matricula.setDataMatricula(hoje);
-        matricula.setStatus(StatusMatricula.Ativa);
+        matricula.setStatus(StatusMatricula.ATIVA);
         matricula.setDataExpiracao(calcularExpiracao(hoje,dto.plano()));
         Matricula salva =matriculaRepository.save(matricula);
 
@@ -63,7 +61,7 @@ public class MatriculaService {
         };
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public MatriculaResponseDTO buscarPorId(Integer id) {
 
         Matricula matricula =matriculaRepository.findById(id)
@@ -72,7 +70,7 @@ public class MatriculaService {
         return toResponseDTO(matricula);
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public List<MatriculaResponseDTO> listarTodas() {
 
         return matriculaRepository.findAll()

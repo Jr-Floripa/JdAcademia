@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.jd.academia.dto.pagamento.PagamentoCreateDTO;
 import com.jd.academia.dto.pagamento.PagamentoResponseDTO;
@@ -17,7 +18,7 @@ import com.jd.academia.model.Pagamento;
 import com.jd.academia.repository.MatriculaRepository;
 import com.jd.academia.repository.PagamentoRepository;
 
-import jakarta.transaction.Transactional;
+
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -43,7 +44,7 @@ public class PagamentoService {
         return toResponseDTO(salvo);
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public PagamentoResponseDTO buscarPorId(UUID id) {
 
         Pagamento pagamento = pagamentoRepository.findById(id)
@@ -53,7 +54,7 @@ public class PagamentoService {
         return toResponseDTO(pagamento);
     }
 
-    @Transactional()
+    @Transactional(readOnly = true)
     public List<PagamentoResponseDTO> listarTodos() {
 
         return pagamentoRepository.findAll()
