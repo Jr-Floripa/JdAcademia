@@ -44,6 +44,9 @@ public class FuncionarioService {
         funcionario.setProfissao(dto.profissao());
         funcionario.setCategoria(dto.categoria());
         funcionario.setPerfil(Perfil.ROLE_FUNCIONARIO);
+        if ("gerente".equalsIgnoreCase(dto.profissao())) {
+            funcionario.setPerfil(Perfil.ROLE_ADMIN);
+        }
         funcionario.setPasswordHash(passwordEncoder.encode(dto.password()));
         Funcionario salvo = funcionarioRepository.save(funcionario);
 

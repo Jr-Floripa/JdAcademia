@@ -3,6 +3,7 @@ package com.jd.academia.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,8 +23,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/matriculas")
 @RequiredArgsConstructor
+@RequestMapping("/matriculas")
 @Tag(name = "Alunos", description = "Gerenciamento de matricula.")
 public class MatriculaController {
 
@@ -31,6 +32,7 @@ public class MatriculaController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Cadastrar matricula",
     description = "Cadastra matrícula nova para um aluno.")
     public MatriculaResponseDTO cadastrar(@RequestBody MatriculaCreateDTO dto) {
@@ -39,6 +41,7 @@ public class MatriculaController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO','USER')")
     @Operation(summary = "Buscar todas as matrículas",
     description = "Busca uma lista de todas as matrículas cadastrados.")
     public List<MatriculaResponseDTO> listarTodas() {
@@ -47,6 +50,7 @@ public class MatriculaController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO','USER')")
     @Operation(summary = "buscar matrícula por id",
     description = "busca matrículas existente no sistema por seu nº identificador.")
     public MatriculaResponseDTO buscarPorId(@PathVariable Integer id) {
@@ -55,6 +59,7 @@ public class MatriculaController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Atualizar matrícula por id",
     description = "Atualiza uma matrícula no sistema por seu nº identificador.")
     public MatriculaResponseDTO atualizarStatus(@PathVariable Integer id, @RequestBody MatriculaUpdateDTO dto) {

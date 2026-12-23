@@ -3,6 +3,7 @@ package com.jd.academia.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,14 +25,15 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/itinerarios")
 @RequiredArgsConstructor
+@RequestMapping("/itinerarios")
 @Tag(name = "Itinerarios", description = "Gerenciamento de aulas dias e horários.")
 public class ItinerarioController {
 
     private final ItinerarioService itinerarioService;
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Cadastrar um novo itinerário",
     description = "Cadastra novo itinerário no sistema.")
     @ResponseStatus(HttpStatus.CREATED)
@@ -41,6 +43,7 @@ public class ItinerarioController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Listar todos itinerário cadastrados",
     description = "Lista os itinerários existente no sistema.")
     public List<ItinerarioResponseDTO> listarTodos() {
@@ -49,6 +52,7 @@ public class ItinerarioController {
     }
 
     @GetMapping("/{codigo}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Buscar itinerário por código",
     description = "Busca um itinerário existente no sistema por seu código ex 'musc01'.")
     public ItinerarioResponseDTO buscarPorCodigo(@PathVariable String codigo) {
@@ -57,6 +61,7 @@ public class ItinerarioController {
     }
 
     @GetMapping("/dia/{diaSemana}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Buscar itinerário por dia da semana",
     description = "Busca os itinerários existente no sistema pelo dia da semana.")
     public List<ItinerarioResponseDTO> buscarPorDiaSemana(@PathVariable DiaSemana diaSemana) {
@@ -65,6 +70,7 @@ public class ItinerarioController {
     }
 
     @PutMapping("/{codigo}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Atualizar itinerário por código",
     description = "Atualiza um itinerário existente no sistema por seu código único.")
     public ItinerarioResponseDTO atualizar(@PathVariable String codigo, @RequestBody ItinerarioUpdateDTO dto) {
@@ -73,6 +79,7 @@ public class ItinerarioController {
     }
 
     @DeleteMapping("/{codigo}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Apagar itinerário por id",
     description = "Apaga um itinerário existente no sistema por seu código único.")
     @ResponseStatus(HttpStatus.NO_CONTENT)

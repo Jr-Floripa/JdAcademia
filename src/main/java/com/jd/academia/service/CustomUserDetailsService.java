@@ -25,7 +25,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final FuncionarioRepository funcionarioRepository;
 
     @Override
-    public UserDetails loadUserByUsername(String email)throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 
         Optional<Aluno> aluno = alunoRepository.findByEmail(email);
 
@@ -40,12 +40,28 @@ public class CustomUserDetailsService implements UserDetailsService {
         Optional<Funcionario> funcionario = funcionarioRepository.findByEmail(email);
 
         if (funcionario.isPresent()) {
+
+            System.out.println("PERFIL ENCONTRADO = " + funcionario.get().getPerfil());
+            UserDetails user = User.builder().username(funcionario.get().getEmail())
+            .password(funcionario.get().getPasswordHash())
+            .roles(funcionario.get().getPerfil()
+            .name().replace("ROLE_", ""))
+            .build();
+
+            System.out.println("AUTHORITIES = " + user.getAuthorities());
+
+            return user;
+        }
+
+        
+
+        /*if (funcionario.isPresent()) {
                 return User.builder().username(funcionario.get().getEmail())
                 .password(funcionario.get().getPasswordHash())
                 .roles(funcionario.get().getPerfil().name()
                 .replace("ROLE_", ""))
                 .build();
-        }
+        }*/
 
         throw new UsernameNotFoundException("Usuário não encontrado.");
     }

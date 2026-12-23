@@ -54,9 +54,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     authToken.setDetails(new WebAuthenticationDetailsSource()
                     .buildDetails(request));
 
+                    System.out.println("AUTENTICANDO -> "+ userDetails.getUsername());
+                    System.out.println("AUTHORITIES NO FILTRO -> "+ userDetails.getAuthorities());
+
                     SecurityContextHolder
                     .getContext()
                     .setAuthentication(authToken);
+
+                    System.out.println("SECURITY CONTEXT PREENCHIDO");
                 }
             }
 

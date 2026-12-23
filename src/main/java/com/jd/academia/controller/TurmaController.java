@@ -3,6 +3,7 @@ package com.jd.academia.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,14 +24,15 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/turmas")
 @RequiredArgsConstructor
+@RequestMapping("/turmas")
 @Tag(name = "Turmas", description = "Gerenciamento de Turmas.")
 public class TurmaController {
 
     private final TurmaService turmaService;
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Cadastrar turma",
     description = "Cria uma nova turma no sistema.")
@@ -40,6 +42,7 @@ public class TurmaController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Listar turmas",
     description = "Lista todas as turmas existentes no sistema.")
     public List<TurmaResponseDTO> listarTodas() {
@@ -48,6 +51,7 @@ public class TurmaController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Buscar turma por id",
     description = "Busca uma turma especifica no sistema pelo nº identificador.")
     public TurmaResponseDTO buscarPorId(@PathVariable Integer id) {
@@ -56,6 +60,7 @@ public class TurmaController {
     }
 
     @GetMapping("/aula/{aulaId}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Buscar turma por aula",
     description = "Busca turmas por uma aula especifica.")
     public List<TurmaResponseDTO> buscarPorAula(@PathVariable Integer aulaId) {
@@ -64,6 +69,7 @@ public class TurmaController {
     }
 
     @GetMapping("/disponiveis")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Buscar turmas por disponibilidade",
     description = "Busca todas as turmas por vagas disponiveis no sistema.")
     public List<TurmaResponseDTO> listarComVagas() {
@@ -72,6 +78,7 @@ public class TurmaController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Atualizar turma",
     description = "Atualiza uma turma especifica no sistema.")
     public TurmaResponseDTO atualizar(@PathVariable Integer id, @RequestBody TurmaUpdateDTO dto) {
@@ -80,6 +87,7 @@ public class TurmaController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Excluir turma",
     description = "Apaga uma turma existente no sistema.")
     @ResponseStatus(HttpStatus.NO_CONTENT)

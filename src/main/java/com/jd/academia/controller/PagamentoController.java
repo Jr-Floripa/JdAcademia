@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,8 +25,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/pagamentos")
 @RequiredArgsConstructor
+@RequestMapping("/pagamentos")
 @Tag(name = "Pagamentos", description = "Gerenciamento de pagamentos.")
 public class PagamentoController {
 
@@ -33,6 +34,7 @@ public class PagamentoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Cadastrar pagamentos",
     description = "cadastra um plano de pagamento no sistema.")
     public PagamentoResponseDTO cadastrar(@RequestBody PagamentoCreateDTO dto) {
@@ -41,6 +43,7 @@ public class PagamentoController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO', 'USER')")
     @Operation(summary = "Listar todos os pagamentos",
     description = "Lista todos os pagamentos e seus status no sistema.")
     public List<PagamentoResponseDTO> listarTodos() {
@@ -49,6 +52,7 @@ public class PagamentoController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO', 'USER')")
     @Operation(summary = "Buscar pagamento pelo id",
     description = "Busca um pagamento exclusivo no sistema pelo seu id.")
     public PagamentoResponseDTO buscarPorId(@PathVariable UUID id) {
@@ -57,6 +61,7 @@ public class PagamentoController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Atualizar um pagamento",
     description = "Atualiza um pagamento exclusivo no sistema.")
     public PagamentoResponseDTO atualizar(@PathVariable UUID id, @RequestBody PagamentoUpdateDTO dto) {
@@ -65,6 +70,7 @@ public class PagamentoController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Excluir um pagamento pelo id",
     description = "Apaga um pagamento excusivo e especifico pelo nº identificador.")
     @ResponseStatus(HttpStatus.NO_CONTENT)

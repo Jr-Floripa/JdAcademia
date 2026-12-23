@@ -57,7 +57,7 @@ public class InscricaoTurmaService {
         inscricao.setMatricula(matricula);
         inscricao.setTurma(turma);
         inscricao.setDataInscricao(LocalDate.now());
-        inscricao.setStatus(StatusInscricao.Ativa);
+        inscricao.setStatus(StatusInscricao.ATIVA);
         turma.setVagasDisponiveis(turma.getVagasDisponiveis() - 1);
         turmaRepository.save(turma);
         InscricaoTurma salva = repository.save(inscricao);

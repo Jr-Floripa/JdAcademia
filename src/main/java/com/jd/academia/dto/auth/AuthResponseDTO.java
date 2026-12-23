@@ -4,5 +4,4 @@ public record AuthResponseDTO(
 
         String token
 
-) {
-}
+) {}

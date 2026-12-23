@@ -16,7 +16,7 @@ public class OpenApiConfig {
     public OpenAPI academiaOpenAPI() {
 
         return new OpenAPI().info(new Info()
-        .title("Academia API")
+        .title("JDAcademia API")
         .description("Sistema de gerenciamento de academia")
         .version("1.0")).components(new Components()
         .addSecuritySchemes("bearerAuth", new SecurityScheme()

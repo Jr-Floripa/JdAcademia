@@ -3,6 +3,7 @@ package com.jd.academia.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,8 +25,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/alunos")
 @RequiredArgsConstructor
+@RequestMapping("/alunos")
 @Tag(name = "Alunos", description = "Gerenciamento de alunos.")
 public class AlunoController {
 
@@ -33,6 +34,7 @@ public class AlunoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO','USER')")
     @Operation(summary = "Cadastrar aluno",
     description = "Cria um novo aluno no sistema.")
     public AlunoResponseDTO cadastrar(@Valid @RequestBody AlunoCreateDTO dto) {
@@ -41,6 +43,7 @@ public class AlunoController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Listar alunos.",
     description = "Operação para listar todos os alunos.")
     public List<AlunoResponseDTO> listarTodos() {
@@ -49,6 +52,7 @@ public class AlunoController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO','USER')")
     @Operation(summary = "Buscar aluno pelo id.",
     description = "Operação para buscar um aluno por seu nº identificador.")
     public AlunoResponseDTO buscarPorId(@PathVariable Integer id) {
@@ -57,6 +61,7 @@ public class AlunoController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @Operation(summary = "Atualizar aluno.",
     description = "Operação para atualizar um aluno por seu nº identificador.")
     public AlunoResponseDTO atualizar(@PathVariable Integer id, 
@@ -66,6 +71,7 @@ public class AlunoController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','FUNCIONARIO')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Excluir aluno.",
     description = "Operação para excluir um aluno por seu nº identificador.")

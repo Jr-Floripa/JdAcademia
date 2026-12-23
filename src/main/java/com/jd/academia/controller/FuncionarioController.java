@@ -3,6 +3,9 @@ package com.jd.academia.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,8 +27,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/funcionarios")
 @RequiredArgsConstructor
+@RequestMapping("/funcionarios")
 @Tag(name = "Funcionários", description = "Gerenciamento de Colaboradores.")
 public class FuncionarioController {
 
@@ -41,14 +44,19 @@ public class FuncionarioController {
     }
 
     @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Listar todos colaboradores",
     description = "Lista todos os colaboradores cadastrados no sistema.")
     public List<FuncionarioResponseDTO> listarTodos() {
+            Authentication authentication = SecurityContextHolder
+            .getContext().getAuthentication();
 
+                System.out.println(authentication.getAuthorities());
         return funcionarioService.listarTodos();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Busca um funcionário por id",
     description = "Busca um funcionário especifico no sistema por seu nº identificador.")
     public FuncionarioResponseDTO buscarPorId(@PathVariable Integer id) {
@@ -57,6 +65,7 @@ public class FuncionarioController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Atualizar funcionário por id ",
     description = "Atualiza dados cadastrais de um funcionário no sistema.")
     public FuncionarioResponseDTO atualizar(@PathVariable Integer id,
@@ -66,6 +75,7 @@ public class FuncionarioController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Apagar um funcionário por id",
     description = "Apaga um funcionário existente no sistema por seu nº identificador.")
